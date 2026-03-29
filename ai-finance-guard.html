@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Finance Guard — Kenya's #1 Fraud Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #020408;
+  --bg2: #060c14;
+  --bg3: #0a1220;
+  --card: #0d1826;
+  --border: rgba(0,200,120,0.12);
+  --border2: rgba(0,200,120,0.25);
+  --green: #00c878;
+  --green2: #00ff9d;
+  --red: #ff3d5a;
+  --amber: #ffb830;
+  --blue: #00b4ff;
+  --purple: #9d6fff;
+  --text: #e8f0fe;
+  --text2: #6b82a8;
+  --text3: #3a4d6b;
+  --r: 16px;
+  --font-head: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Outfit', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ── NAVBAR ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(2,4,8,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-head);
+  font-size: 20px; font-weight: 800;
+  color: var(--text);
+}
+.nav-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--green), #006640);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text2); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--green); }
+.nav-cta {
+  background: var(--green);
+  color: #000;
+  border: none; border-radius: 10px;
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-weight: 700; font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--green2); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,120,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,120,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+@keyframes gridPulse {
+  0%,100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,200,120,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,180,255,0.06) 0%, transparent 70%);
+  top: 20%; right: 10%;
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 900px;
+  text-align: center;
+  position: relative; z-index: 2;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,200,120,0.08);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-size: 13px; font-weight: 600;
+  color: var(--green);
+  margin-bottom: 28px;
+  font-family: var(--font-mono);
+}
+.badge-dot {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.hero-title .accent { color: var(--green); position: relative; }
+.hero-title .accent::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  border-radius: 2px;
+}
+.hero-sub {
+  font-size: 18px; color: var(--text2);
+  max-width: 560px; margin: 0 auto 40px;
+  font-weight: 400; line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--green);
+  color: #000;
+  border: none; border-radius: 12px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--green2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,200,120,0.3); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-weight: 600; font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+/* HERO STATS */
+.hero-stats {
+  display: flex; gap: 48px; justify-content: center;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-val {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 800;
+  color: var(--green);
+  display: block;
+}
+.stat-lbl { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* ── FLOATING ALERT ── */
+.floating-alert {
+  position: absolute;
+  background: rgba(255,61,90,0.1);
+  border: 1px solid rgba(255,61,90,0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  max-width: 220px;
+  animation: float 3s ease-in-out infinite;
+}
+.floating-alert.left { left: 60px; top: 40%; }
+.floating-alert.right { right: 60px; top: 35%; }
+.floating-alert .fa-icon { font-size: 18px; margin-bottom: 6px; }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.fa-red { color: var(--red); }
+.fa-green { color: var(--green); }
+.fa-amber { color: var(--amber); }
+
+/* ── SECTIONS ── */
+section { padding: 100px 40px; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 17px; color: var(--text2);
+  max-width: 500px; line-height: 1.7;
+}
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* ── FEATURES GRID ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--fc-color, var(--green));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  background: rgba(13,24,38,0.9);
+}
+.feat-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+  background: rgba(0,200,120,0.1);
+}
+.feat-title {
+  font-family: var(--font-head);
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.feat-desc { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+/* ── APP SECTION ── */
+.app-section { background: var(--bg2); }
+.app-tabs {
+  display: flex; gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.app-tab {
+  padding: 12px 20px;
+  font-family: var(--font-body);
+  font-weight: 600; font-size: 14px;
+  color: var(--text2);
+  background: none; border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  margin-bottom: -1px;
+}
+.app-tab:hover { color: var(--text); }
+.app-tab.active { color: var(--green); border-bottom-color: var(--green); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── SCAN TOOL ── */
+.scan-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+}
+.scan-box label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--text2); margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+.scan-textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  resize: vertical; min-height: 120px;
+  transition: border-color 0.2s;
+}
+.scan-textarea:focus { outline: none; border-color: var(--green); }
+.scan-input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+.scan-input:focus { outline: none; border-color: var(--green); }
+.scan-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.scan-actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.btn-scan {
+  background: var(--green);
+  color: #000;
+  border: none; border-radius: 10px;
+  padding: 13px 28px;
+  font-family: var(--font-body);
+  font-weight: 700; font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-scan:hover { background: var(--green2); }
+.btn-scan:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-outline {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-family: var(--font-body);
+  font-weight: 600; font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover { color: var(--text); border-color: var(--green); }
+
+/* ── RESULT CARD ── */
+.result-card {
+  margin-top: 20px;
+  border-radius: var(--r);
+  padding: 24px;
+  border: 1px solid;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.result-card.safe { background: rgba(0,200,120,0.06); border-color: rgba(0,200,120,0.3); }
+.result-card.warning { background: rgba(255,184,48,0.06); border-color: rgba(255,184,48,0.3); }
+.result-card.danger { background: rgba(255,61,90,0.06); border-color: rgba(255,61,90,0.3); }
+.result-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.result-badge {
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 800;
+  font-family: var(--font-mono);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.badge-safe { background: rgba(0,200,120,0.15); color: var(--green); }
+.badge-warning { background: rgba(255,184,48,0.15); color: var(--amber); }
+.badge-danger { background: rgba(255,61,90,0.15); color: var(--red); }
+.result-title {
+  font-family: var(--font-head);
+  font-size: 18px; font-weight: 700;
+}
+.result-body { font-size: 14px; color: var(--text2); line-height: 1.8; white-space: pre-wrap; }
+.result-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.tag {
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+  background: var(--bg3); color: var(--text2);
+  border: 1px solid var(--border);
+}
+.risk-meter {
+  margin-top: 16px;
+  background: var(--bg3);
+  border-radius: 100px;
+  height: 8px; overflow: hidden;
+}
+.risk-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.8s ease;
+}
+
+/* ── PHONE CHECK ── */
+.phone-result {
+  margin-top: 20px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.phone-stat {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.phone-stat-val {
+  font-family: var(--font-head);
+  font-size: 28px; font-weight: 800;
+  margin-bottom: 4px;
+}
+.phone-stat-lbl { font-size: 12px; color: var(--text2); }
+
+/* ── REPORT FORM ── */
+.report-form { display: grid; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.8px; }
+.form-select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+.form-select:focus { outline: none; border-color: var(--green); }
+.form-select option { background: var(--bg3); }
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.tag-btn {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 600;
+  background: var(--bg3);
+  color: var(--text2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tag-btn.selected { background: rgba(0,200,120,0.15); color: var(--green); border-color: var(--green); }
+
+/* ── EDUCATION ── */
+.edu-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 20px; margin-top: 24px;
+}
+.edu-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.edu-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.edu-card-icon { font-size: 32px; margin-bottom: 12px; }
+.edu-card-title {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.edu-card-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.edu-content {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  margin-top: 20px;
+  min-height: 200px;
+}
+.edu-content h3 {
+  font-family: var(--font-head);
+  font-size: 22px; font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--green);
+}
+.edu-content p { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
+.edu-content ul { padding-left: 20px; }
+.edu-content li { font-size: 14px; color: var(--text2); margin-bottom: 8px; line-height: 1.6; }
+.edu-content li strong { color: var(--text); }
+
+/* ── REPORTS FEED ── */
+.reports-feed { display: flex; flex-direction: column; gap: 14px; }
+.report-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.report-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.ri-fraud { background: rgba(255,61,90,0.1); }
+.ri-mpesa { background: rgba(0,180,255,0.1); }
+.ri-loan { background: rgba(255,184,48,0.1); }
+.report-meta { flex: 1; }
+.report-number { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--red); }
+.report-type { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.report-count {
+  font-family: var(--font-head); font-size: 22px; font-weight: 800;
+  color: var(--red); text-align: right;
+}
+.report-count-lbl { font-size: 11px; color: var(--text2); text-align: right; }
+
+/* ── HOW IT WORKS ── */
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px; margin-top: 60px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+}
+.step-card { text-align: center; position: relative; }
+.step-num {
+  width: 56px; height: 56px;
+  background: var(--card);
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 20px; font-weight: 800;
+  color: var(--green);
+  margin: 0 auto 20px;
+  position: relative; z-index: 2;
+}
+.step-title {
+  font-family: var(--font-head);
+  font-size: 16px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  overflow: hidden;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.ticker-track {
+  display: flex; gap: 48px;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+.ticker-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── LOADING ── */
+.loading-dots {
+  display: flex; gap: 6px; align-items: center;
+}
+.loading-dots span {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: dots 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dots {
+  0%,80%,100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 900;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 14px; font-weight: 600;
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.3s;
+  max-width: 300px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.ok { border-color: rgba(0,200,120,0.4); color: var(--green); }
+.toast.err { border-color: rgba(255,61,90,0.4); color: var(--red); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 60px 40px 32px;
+}
+.footer-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 40px;
+}
+.footer-brand-name {
+  font-family: var(--font-head);
+  font-size: 22px; font-weight: 800;
+  margin-bottom: 12px;
+}
+.footer-desc { font-size: 14px; color: var(--text2); line-height: 1.7; max-width: 280px; }
+.footer-col-title {
+  font-family: var(--font-head); font-size: 14px; font-weight: 700;
+  margin-bottom: 16px; color: var(--text);
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 14px; color: var(--text2);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--green); }
+.footer-bottom {
+  max-width: 1100px; margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--text3);
+}
+
+/* ── QUIZ ── */
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+}
+.quiz-q {
+  font-family: var(--font-head);
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 20px; line-height: 1.5;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-opt {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.quiz-opt:hover { border-color: var(--border2); color: var(--text); }
+.quiz-opt.correct { background: rgba(0,200,120,0.1); border-color: var(--green); color: var(--green); }
+.quiz-opt.wrong { background: rgba(255,61,90,0.1); border-color: var(--red); color: var(--red); }
+.quiz-feedback {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.quiz-score {
+  font-family: var(--font-head);
+  font-size: 48px; font-weight: 800;
+  color: var(--green); text-align: center;
+  margin: 20px 0 8px;
+}
+
+/* ── HISTORY TABLE ── */
+.history-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.history-table th {
+  padding: 12px 16px; text-align: left;
+  font-size: 11px; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.8px;
+  border-bottom: 1px solid var(--border);
+}
+.history-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.history-table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 900px) {
+  .nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  .floating-alert { display: none; }
+  section { padding: 60px 20px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2,1fr); }
+  .steps-grid::before { display: none; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .scan-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .phone-result { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">🛡️</div>
+    AI Finance Guard
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#app">Scan Now</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#education">Learn</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('app')">🔍 Scan a Message</button>
+</nav>
+
+<!-- TICKER -->
+<div style="position:fixed;top:57px;left:0;right:0;z-index:499">
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="floating-alert left">
+    <div class="fa-icon fa-red">⚠️</div>
+    <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:4px">FRAUD DETECTED</div>
+    <div style="font-size:11px;color:var(--text2)">+254 712 xxx xxx<br>Reported 47 times</div>
+  </div>
+
+  <div class="floating-alert right" style="animation-delay:1.5s;border-color:rgba(0,200,120,0.3);background:rgba(0,200,120,0.08)">
+    <div class="fa-icon fa-green">✅</div>
+    <div style="font-size:11px;color:var(--green);font-weight:700;margin-bottom:4px">MESSAGE SAFE</div>
+    <div style="font-size:11px;color:var(--text2)">No fraud patterns<br>detected in scan</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      AI-Powered Fraud Protection for Kenya
+    </div>
+    <h1 class="hero-title">
+      Stop Scammers<br>Before They <span class="accent">Stop You</span>
+    </h1>
+    <p class="hero-sub">
+      Scan M-Pesa messages, SMS, and unknown numbers instantly.
+      AI-powered fraud detection trained on Kenyan scam patterns.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('app')">
+        🔍 Scan a Message Free
+      </button>
+      <button class="btn-secondary" onclick="scrollTo('education')">
+        📚 Learn to Stay Safe
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-val" id="counter1">0</span>
+        <div class="stat-lbl">Scams Detected</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="counter2">0</span>
+        <div class="stat-lbl">Numbers Reported</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="counter3">0</span>
+        <div class="stat-lbl">KES Saved (Millions)</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="counter4">0</span>
+        <div class="stat-lbl">Kenyans Protected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <div class="section-title">Complete Fraud<br>Protection Suite</div>
+    <p class="section-sub">Every tool you need to protect yourself and your money from Kenyan scammers.</p>
+    <div class="features-grid">
+      <div class="feature-card" style="--fc-color:var(--red)">
+        <div class="feat-icon" style="background:rgba(255,61,90,0.1)">🔍</div>
+        <div class="feat-title">Message Scanner</div>
+        <div class="feat-desc">Paste any SMS or WhatsApp message. Our AI detects phishing, fake M-Pesa alerts, and social engineering in seconds.</div>
+      </div>
+      <div class="feature-card" style="--fc-color:var(--blue)">
+        <div class="feat-icon" style="background:rgba(0,180,255,0.1)">📱</div>
+        <div class="feat-title">M-Pesa Transaction Checker</div>
+        <div class="feat-desc">Verify M-Pesa transaction messages before acting. Spot fake confirmation codes, wrong amounts, and impersonation.</div>
+      </div>
+      <div class="feature-card" style="--fc-color:var(--amber)">
+        <div class="feat-icon" style="background:rgba(255,184,48,0.1)">☎️</div>
+        <div class="feat-title">Number Risk Check</div>
+        <div class="feat-desc">Check any phone number before transacting. See how many times it's been reported and what type of fraud it's linked to.</div>
+      </div>
+      <div class="feature-card" style="--fc-color:var(--purple)">
+        <div class="feat-icon" style="background:rgba(157,111,255,0.1)">🚨</div>
+        <div class="feat-title">Report a Scammer</div>
+        <div class="feat-desc">Report scam numbers to protect the community. Build Kenya's largest crowd-sourced fraud database.</div>
+      </div>
+      <div class="feature-card" style="--fc-color:var(--green)">
+        <div class="feat-icon">🎓</div>
+        <div class="feat-title">Fraud Education Hub</div>
+        <div class="feat-desc">Learn to recognize the latest Kenyan scam tactics. Interactive quizzes and real-world scenario training.</div>
+      </div>
+      <div class="feature-card" style="--fc-color:var(--blue)">
+        <div class="feat-icon" style="background:rgba(0,180,255,0.1)">⚡</div>
+        <div class="feat-title">Real-Time Alerts</div>
+        <div class="feat-desc">Live feed of newly reported scam numbers and fraud patterns circulating in Kenya right now.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP TOOLS -->
+<section id="app" class="app-section">
+  <div class="container">
+    <div class="section-label">The Tools</div>
+    <div class="section-title">Start Protecting<br>Yourself Now</div>
+    <div style="margin-top:40px">
+      <div class="app-tabs">
+        <button class="app-tab active" onclick="switchTab('scan')">🔍 Message Scanner</button>
+        <button class="app-tab" onclick="switchTab('mpesa')">💚 M-Pesa Checker</button>
+        <button class="app-tab" onclick="switchTab('number')">☎️ Number Check</button>
+        <button class="app-tab" onclick="switchTab('report')">🚨 Report Scammer</button>
+        <button class="app-tab" onclick="switchTab('history')">📋 Reports Feed</button>
+        <button class="app-tab" onclick="switchTab('education')">🎓 Learn</button>
+        <button class="app-tab" onclick="switchTab('quiz')">🧠 Quiz</button>
+      </div>
+
+      <!-- MESSAGE SCANNER -->
+      <div class="tab-panel active" id="tab-scan">
+        <div class="scan-box">
+          <label>Paste the suspicious message below</label>
+          <textarea class="scan-textarea" id="scanMsg" placeholder="e.g. Dear customer, your M-Pesa account has been suspended. Click here to verify: bit.ly/mpesa-verify..."></textarea>
+          <div class="scan-actions">
+            <button class="btn-scan" id="scanBtn" onclick="scanMessage()">
+              🔍 Scan Message
+            </button>
+            <button class="btn-outline" onclick="loadExample('scan')">📋 Load Example</button>
+            <button class="btn-outline" onclick="clearResult('scan')">✕ Clear</button>
+          </div>
+          <div id="scanResult"></div>
+        </div>
+      </div>
+
+      <!-- MPESA CHECKER -->
+      <div class="tab-panel" id="tab-mpesa">
+        <div class="scan-box">
+          <label>Paste the M-Pesa message to verify</label>
+          <textarea class="scan-textarea" id="mpesaMsg" placeholder="e.g. TFA9K2L You have received Ksh1,000 from JOHN DOE 0712345678 on 29/3/26 at 10:45 AM New M-PESA balance is Ksh2,450..."></textarea>
+          <div style="margin-top:16px">
+            <label>Amount you were supposed to receive (KES)</label>
+            <input class="scan-input" id="mpesaExpected" type="number" placeholder="e.g. 5000" style="margin-top:8px">
+          </div>
+          <div class="scan-actions">
+            <button class="btn-scan" id="mpesaBtn" onclick="checkMpesa()">💚 Verify M-Pesa Message</button>
+            <button class="btn-outline" onclick="loadExample('mpesa')">📋 Load Example</button>
+          </div>
+          <div id="mpesaResult"></div>
+        </div>
+      </div>
+
+      <!-- NUMBER CHECK -->
+      <div class="tab-panel" id="tab-number">
+        <div class="scan-box">
+          <label>Enter phone number to check</label>
+          <div class="scan-row" style="margin-top:8px">
+            <input class="scan-input" id="checkNumber" placeholder="e.g. 0712345678 or +254712345678" type="tel">
+            <div style="display:flex;gap:10px">
+              <button class="btn-scan" style="flex:1" id="numBtn" onclick="checkNumber()">☎️ Check Number</button>
+              <button class="btn-outline" onclick="loadExample('number')">Example</button>
+            </div>
+          </div>
+          <div id="numberResult"></div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div class="tab-panel" id="tab-report">
+        <div class="scan-box">
+          <div class="report-form">
+            <div class="scan-row">
+              <div class="form-group">
+                <label>Scammer's Phone Number *</label>
+                <input class="scan-input" id="repNumber" placeholder="+254 7XX XXX XXX" type="tel">
+              </div>
+              <div class="form-group">
+                <label>Fraud Type *</label>
+                <select class="form-select" id="repType">
+                  <option value="">Select type...</option>
+                  <option value="M-Pesa Fraud">M-Pesa Fraud</option>
+                  <option value="Fake Loans">Fake Loan App / Lender</option>
+                  <option value="Investment Scam">Investment / Ponzi Scam</option>
+                  <option value="Romance Scam">Romance Scam</option>
+                  <option value="Job Scam">Fake Job Offer</option>
+                  <option value="Impersonation">Police / Bank Impersonation</option>
+                  <option value="Lottery Scam">Fake Lottery / Prize</option>
+                  <option value="Phishing">Phishing Link / SMS</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Describe what happened *</label>
+              <textarea class="scan-textarea" id="repDesc" placeholder="Tell us exactly what happened. Include any messages received, amounts involved, how you were contacted..." style="min-height:100px"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Amount Lost (KES) — optional</label>
+              <input class="scan-input" id="repAmount" type="number" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Tags (select all that apply)</label>
+              <div class="tag-row">
+                <button class="tag-btn" onclick="toggleTag(this,'whatsapp')">WhatsApp</button>
+                <button class="tag-btn" onclick="toggleTag(this,'sms')">SMS</button>
+                <button class="tag-btn" onclick="toggleTag(this,'call')">Phone Call</button>
+                <button class="tag-btn" onclick="toggleTag(this,'mpesa')">M-Pesa</button>
+                <button class="tag-btn" onclick="toggleTag(this,'bank')">Banking</button>
+                <button class="tag-btn" onclick="toggleTag(this,'social')">Social Media</button>
+              </div>
+            </div>
+            <button class="btn-scan" onclick="submitReport()">🚨 Submit Report</button>
+          </div>
+          <div id="reportResult"></div>
+        </div>
+      </div>
+
+      <!-- REPORTS FEED -->
+      <div class="tab-panel" id="tab-history">
+        <div class="scan-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+            <div style="font-family:var(--font-head);font-size:18px;font-weight:700">Community Reports</div>
+            <div style="display:flex;gap:10px">
+              <input class="scan-input" id="searchReports" style="max-width:200px;padding:9px 14px" placeholder="🔍 Search number..." oninput="filterReports()">
+              <button class="btn-outline" onclick="loadReports()">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="reports-feed" id="reportsFeed">
+            <div style="text-align:center;padding:40px;color:var(--text2)">Loading reports...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="tab-panel" id="tab-education">
+        <div style="margin-bottom:20px">
+          <input class="scan-input" id="eduSearch" placeholder="Ask anything about fraud in Kenya... e.g. 'How do M-Pesa scams work?'" style="margin-bottom:12px">
+          <button class="btn-scan" id="eduBtn" onclick="askEducation()">🤖 Ask AI Guardian</button>
+        </div>
+        <div id="eduAiResult"></div>
+        <div style="margin-top:28px;font-family:var(--font-head);font-size:18px;font-weight:700;margin-bottom:16px">Common Scam Guides</div>
+        <div class="edu-grid" id="eduGrid"></div>
+        <div class="edu-content" id="eduContent" style="display:none"></div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="tab-panel" id="tab-quiz">
+        <div class="scan-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+            <div>
+              <div style="font-family:var(--font-head);font-size:20px;font-weight:800">Fraud Awareness Quiz</div>
+              <div style="font-size:14px;color:var(--text2);margin-top:4px">Test how well you can spot Kenyan scams</div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:14px;color:var(--green)" id="quizScore">Score: 0/0</div>
+          </div>
+          <div id="quizContainer"></div>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="btn-scan" id="quizNextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+            <button class="btn-outline" onclick="startQuiz()">🔄 New Quiz</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-label" style="display:block;text-align:center">The Process</div>
+      <div class="section-title" style="text-align:center">How AI Finance Guard<br>Protects You</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Paste or Type</div>
+        <div class="step-desc">Copy any suspicious message, SMS or M-Pesa alert you received.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">AI Analysis</div>
+        <div class="step-desc">Our AI scans for fraud patterns, phishing links, and deception tactics.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Instant Verdict</div>
+        <div class="step-desc">Get a clear Safe / Warning / Danger rating with full explanation.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Stay Protected</div>
+        <div class="step-desc">Report the scammer, warn your community, and learn how to avoid it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION SECTION -->
+<section id="education" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-label">Stay Informed</div>
+    <div class="section-title">Know Your Enemy</div>
+    <p class="section-sub">Understanding how scammers operate is your best defence. Click any topic to learn more.</p>
+    <div class="edu-grid" id="landingEduGrid" style="margin-top:40px"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-brand footer-brand-name" style="margin-bottom:12px">
+        <div class="nav-logo" style="width:32px;height:32px;font-size:16px">🛡️</div>
+        AI Finance Guard
+      </div>
+      <div class="footer-desc">Kenya's most advanced AI-powered fraud detection and prevention platform. Protecting Kenyans one scan at a time.</div>
+      <div style="margin-top:16px;font-family:var(--font-mono);font-size:12px;color:var(--green)">
+        📞 Fraud Hotline: 0800 720 435
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Tools</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="switchTab('scan');scrollTo('app')">Message Scanner</a></li>
+        <li><a href="#" onclick="switchTab('mpesa');scrollTo('app')">M-Pesa Checker</a></li>
+        <li><a href="#" onclick="switchTab('number');scrollTo('app')">Number Check</a></li>
+        <li><a href="#" onclick="switchTab('report');scrollTo('app')">Report Scammer</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Learn</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="switchTab('education');scrollTo('app')">Fraud Guides</a></li>
+        <li><a href="#" onclick="switchTab('quiz');scrollTo('app')">Awareness Quiz</a></li>
+        <li><a href="#" onclick="switchTab('history');scrollTo('app')">Scam Reports</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Report To</div>
+      <ul class="footer-links">
+        <li><a href="https://www.dci.go.ke" target="_blank">DCI Kenya</a></li>
+        <li><a href="https://www.safaricom.co.ke" target="_blank">Safaricom</a></li>
+        <li><a href="https://www.ca.go.ke" target="_blank">CA Kenya</a></li>
+        <li><a href="https://www.cbk.go.ke" target="_blank">Central Bank</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 AI Finance Guard · Protecting Kenya from Fraud</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text3)">Built by Daggy Techs · Kisii, Kenya</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+const REPORTS_KEY = 'afg_reports';
+const QUIZ_KEY    = 'afg_quiz_score';
+let allReports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+let selectedTags = [];
+let quizQuestions = [], quizIdx = 0, quizCorrect = 0;
+
+// ══════════════════════════════════════════════════
+//  API CALL
+// ══════════════════════════════════════════════════
+async function callAI(prompt, systemPrompt) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: systemPrompt || 'You are AI Finance Guard, Kenya\'s fraud detection AI. Be direct, concise, and helpful.',
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await resp.json();
+  if (!resp.ok) throw new Error(data.error?.message || 'API error');
+  return data.content[0].text;
+}
+
+async function callAIJSON(prompt, systemPrompt) {
+  const text = await callAI(prompt, systemPrompt);
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+
+// ══════════════════════════════════════════════════
+//  TICKER
+// ══════════════════════════════════════════════════
+const TICKER_ITEMS = [
+  { text: '⚠️ +254 722 XXX XXX — M-Pesa impersonation', color: 'var(--red)' },
+  { text: '🚨 Fake KCB loan SMS circulating', color: 'var(--amber)' },
+  { text: '✅ AI Finance Guard protected 1,200 users today', color: 'var(--green)' },
+  { text: '⚠️ Fake "Safaricom Reward" phishing links active', color: 'var(--red)' },
+  { text: '🚨 Investment scam targeting youth via WhatsApp', color: 'var(--red)' },
+  { text: '💡 Tip: M-Pesa will NEVER ask for your PIN', color: 'var(--blue)' },
+  { text: '⚠️ +254 701 XXX XXX — Romance scam reported', color: 'var(--amber)' },
+  { text: '✅ 47 reports submitted by community this week', color: 'var(--green)' },
+  { text: '🚨 Fake court summons SMS reported in Nairobi', color: 'var(--red)' },
+  { text: '💡 Always verify before sending M-Pesa', color: 'var(--blue)' },
+];
+function renderTicker() {
+  const track = document.getElementById('ticker');
+  const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  track.innerHTML = doubled.map(t => `
+    <div class="ticker-item">
+      <div class="ticker-dot" style="background:${t.color}"></div>
+      <span style="color:${t.color}">${t.text}</span>
+    </div>`).join('');
+}
+renderTicker();
+
+// ══════════════════════════════════════════════════
+//  COUNTER ANIMATION
+// ══════════════════════════════════════════════════
+const targets = [12840, 3420, 48, 9200];
+const ids = ['counter1','counter2','counter3','counter4'];
+function animateCounters() {
+  ids.forEach((id, i) => {
+    let current = 0;
+    const target = targets[i];
+    const step = target / 80;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      const el = document.getElementById(id);
+      if (el) el.textContent = Math.floor(current).toLocaleString();
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  });
+}
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateCounters(); observer.disconnect(); }
+}, { threshold: 0.3 });
+const heroEl = document.querySelector('.hero-stats');
+if (heroEl) observer.observe(heroEl);
+
+// ══════════════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════════════
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name)?.classList.add('active');
+  document.querySelectorAll('.app-tab').forEach(t => {
+    if (t.textContent.toLowerCase().includes(name === 'scan' ? 'scanner' : name === 'mpesa' ? 'm-pesa' : name === 'number' ? 'number' : name === 'report' ? 'report' : name === 'history' ? 'feed' : name === 'education' ? 'learn' : name)) t.classList.add('active');
+  });
+  if (name === 'history') loadReports();
+  if (name === 'education') renderEduCards();
+  if (name === 'quiz') startQuiz();
+}
+
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ══════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════
+function showToast(msg, type = 'ok') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// ══════════════════════════════════════════════════
+//  LOADING STATE
+// ══════════════════════════════════════════════════
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  if (loading) {
+    btn.dataset.orig = btn.innerHTML;
+    btn.innerHTML = `<div class="loading-dots"><span></span><span></span><span></span></div> Analysing...`;
+    btn.disabled = true;
+  } else {
+    btn.innerHTML = btn.dataset.orig || btn.innerHTML;
+    btn.disabled = false;
+  }
+}
+
+function clearResult(type) {
+  document.getElementById(type + 'Result')?.innerHTML && (document.getElementById(type + 'Result').innerHTML = '');
+  if (type === 'scan') document.getElementById('scanMsg').value = '';
+}
+
+// ══════════════════════════════════════════════════
+//  EXAMPLES
+// ══════════════════════════════════════════════════
+const EXAMPLES = {
+  scan: `Dear valued Safaricom customer, your line has been flagged for suspicious activity. Your account will be suspended in 24hrs unless you verify immediately. Click: http://safaricom-verify.net/urgent to update your details now. This is urgent!`,
+  mpesa: `TFA9K2L Confirmed. Ksh5,000.00 sent to MERCY WANJIKU 0711234567 on 29/3/26 at 2:14 PM. New M-PESA balance is Ksh12,340.00. Transaction cost, Ksh0.00.`,
+  number: `0712345678`
+};
+
+function loadExample(type) {
+  if (type === 'scan') document.getElementById('scanMsg').value = EXAMPLES.scan;
+  if (type === 'mpesa') document.getElementById('mpesaMsg').value = EXAMPLES.mpesa;
+  if (type === 'number') document.getElementById('checkNumber').value = EXAMPLES.number;
+}
+
+// ══════════════════════════════════════════════════
+//  RISK METER HTML
+// ══════════════════════════════════════════════════
+function riskMeterHTML(score, label, color) {
+  return `
+    <div style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text2);margin-bottom:6px">
+        <span>Risk Level</span><span style="color:${color};font-weight:700">${score}/100</span>
+      </div>
+      <div class="risk-meter">
+        <div class="risk-fill" style="width:${score}%;background:${color}"></div>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════
+//  MESSAGE SCANNER
+// ══════════════════════════════════════════════════
+async function scanMessage() {
+  const msg = document.getElementById('scanMsg').value.trim();
+  if (!msg) { showToast('Please paste a message first', 'err'); return; }
+  setLoading('scanBtn', true);
+  const resultEl = document.getElementById('scanResult');
+  resultEl.innerHTML = '';
+  try {
+    const result = await callAIJSON(`
+Analyse this message for fraud/scam indicators in the Kenyan context:
+
+"${msg}"
+
+Respond ONLY with valid JSON, no markdown, no extra text:
+{
+  "verdict": "SAFE" | "WARNING" | "DANGER",
+  "riskScore": 0-100,
+  "title": "short verdict title",
+  "explanation": "2-3 sentence plain English explanation of findings",
+  "redFlags": ["flag1", "flag2"],
+  "recommendations": ["action1", "action2"],
+  "scamType": "type or null"
+}`,
+    'You are a Kenyan fraud detection AI. Analyse messages for scam patterns common in Kenya: M-Pesa fraud, phishing, impersonation, fake loans, investment scams. Return only valid JSON.');
+
+    const v = result.verdict;
+    const cls = v === 'SAFE' ? 'safe' : v === 'WARNING' ? 'warning' : 'danger';
+    const badgeCls = v === 'SAFE' ? 'badge-safe' : v === 'WARNING' ? 'badge-warning' : 'badge-danger';
+    const color = v === 'SAFE' ? 'var(--green)' : v === 'WARNING' ? 'var(--amber)' : 'var(--red)';
+    const icon = v === 'SAFE' ? '✅' : v === 'WARNING' ? '⚠️' : '🚨';
+
+    resultEl.innerHTML = `
+      <div class="result-card ${cls}">
+        <div class="result-header">
+          <span style="font-size:24px">${icon}</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="result-badge ${badgeCls}">${v}</span>
+              ${result.scamType ? `<span class="tag" style="color:${color}">${result.scamType}</span>` : ''}
+            </div>
+            <div class="result-title">${result.title}</div>
+          </div>
+        </div>
+        <div class="result-body">${result.explanation}</div>
+        ${riskMeterHTML(result.riskScore, v, color)}
+        ${result.redFlags?.length ? `
+          <div style="margin-top:16px">
+            <div style="font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">🚩 Red Flags Detected</div>
+            <div class="result-tags">${result.redFlags.map(f=>`<span class="tag" style="border-color:rgba(255,61,90,0.3);color:var(--red)">${f}</span>`).join('')}</div>
+          </div>` : ''}
+        ${result.recommendations?.length ? `
+          <div style="margin-top:16px;background:var(--bg3);border-radius:10px;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">💡 What To Do</div>
+            ${result.recommendations.map(r=>`<div style="font-size:13px;color:var(--text2);margin-bottom:6px;padding-left:12px;border-left:2px solid var(--green)">→ ${r}</div>`).join('')}
+          </div>` : ''}
+      </div>`;
+  } catch(e) {
+    resultEl.innerHTML = `<div class="result-card danger"><div class="result-body">Error: ${e.message}</div></div>`;
+  }
+  setLoading('scanBtn', false);
+}
+
+// ══════════════════════════════════════════════════
+//  MPESA CHECKER
+// ══════════════════════════════════════════════════
+async function checkMpesa() {
+  const msg = document.getElementById('mpesaMsg').value.trim();
+  const expected = document.getElementById('mpesaExpected').value;
+  if (!msg) { showToast('Please paste an M-Pesa message', 'err'); return; }
+  setLoading('mpesaBtn', true);
+  const resultEl = document.getElementById('mpesaResult');
+  try {
+    const result = await callAIJSON(`
+Analyse this M-Pesa transaction message for authenticity:
+
+Message: "${msg}"
+${expected ? `Expected amount: KES ${expected}` : ''}
+
+Check for: fake transaction codes, amount mismatches, suspicious sender names, fake M-Pesa format, overpayment scams, wrong business names.
+
+Respond ONLY with valid JSON:
+{
+  "verdict": "GENUINE" | "SUSPICIOUS" | "FAKE",
+  "riskScore": 0-100,
+  "title": "verdict title",
+  "explanation": "clear explanation",
+  "issues": ["issue1"],
+  "amountMatch": true/false/null,
+  "formatValid": true/false,
+  "tips": ["tip1", "tip2"]
+}`,
+    'You are an M-Pesa fraud detection expert. You know the exact format of genuine Safaricom M-Pesa messages. Return only JSON.');
+
+    const v = result.verdict;
+    const cls = v === 'GENUINE' ? 'safe' : v === 'SUSPICIOUS' ? 'warning' : 'danger';
+    const color = v === 'GENUINE' ? 'var(--green)' : v === 'SUSPICIOUS' ? 'var(--amber)' : 'var(--red)';
+    const icon = v === 'GENUINE' ? '✅' : v === 'SUSPICIOUS' ? '⚠️' : '🚨';
+
+    resultEl.innerHTML = `
+      <div class="result-card ${cls}">
+        <div class="result-header">
+          <span style="font-size:28px">${icon}</span>
+          <div>
+            <div class="result-title" style="color:${color}">${result.title}</div>
+          </div>
+        </div>
+        <div class="result-body">${result.explanation}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px">
+          <div style="background:var(--bg3);border-radius:10px;padding:12px;text-align:center">
+            <div style="font-size:20px;margin-bottom:4px">${result.formatValid ? '✅' : '❌'}</div>
+            <div style="font-size:12px;color:var(--text2)">Format Valid</div>
+          </div>
+          <div style="background:var(--bg3);border-radius:10px;padding:12px;text-align:center">
+            <div style="font-size:20px;margin-bottom:4px">${result.amountMatch === true ? '✅' : result.amountMatch === false ? '❌' : '—'}</div>
+            <div style="font-size:12px;color:var(--text2)">Amount Match</div>
+          </div>
+          <div style="background:var(--bg3);border-radius:10px;padding:12px;text-align:center">
+            <div style="font-size:20px;margin-bottom:4px">${v === 'GENUINE' ? '✅' : '❌'}</div>
+            <div style="font-size:12px;color:var(--text2)">Genuine</div>
+          </div>
+        </div>
+        ${result.issues?.length ? `
+          <div style="margin-top:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">Issues Found</div>
+            ${result.issues.map(i=>`<div style="font-size:13px;color:var(--text2);margin-bottom:5px">⚠️ ${i}</div>`).join('')}
+          </div>` : ''}
+        ${result.tips?.length ? `
+          <div style="margin-top:14px;background:var(--bg3);border-radius:10px;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">💡 Safety Tips</div>
+            ${result.tips.map(t=>`<div style="font-size:13px;color:var(--text2);margin-bottom:5px">→ ${t}</div>`).join('')}
+          </div>` : ''}
+      </div>`;
+  } catch(e) {
+    resultEl.innerHTML = `<div class="result-card danger"><div class="result-body">Error: ${e.message}</div></div>`;
+  }
+  setLoading('mpesaBtn', false);
+}
+
+// ══════════════════════════════════════════════════
+//  NUMBER CHECK
+// ══════════════════════════════════════════════════
+async function checkNumber() {
+  const num = document.getElementById('checkNumber').value.trim();
+  if (!num) { showToast('Enter a phone number', 'err'); return; }
+  setLoading('numBtn', true);
+  const resultEl = document.getElementById('numberResult');
+  const communityReports = allReports.filter(r =>
+    r.number.replace(/\s/g,'').includes(num.replace(/\s/g,'').replace('+254','0').slice(-9)) ||
+    num.replace(/\s/g,'').includes(r.number.replace(/\s/g,'').replace('+254','0').slice(-9))
+  );
+  try {
+    const result = await callAIJSON(`
+Phone number to check: ${num}
+Community reports on this number: ${communityReports.length} reports
+Report types: ${communityReports.map(r=>r.type).join(', ') || 'none'}
+
+Based on the number format and community data, provide a risk assessment for this Kenyan phone number.
+
+Respond ONLY with valid JSON:
+{
+  "riskLevel": "LOW" | "MEDIUM" | "HIGH" | "CRITICAL",
+  "riskScore": 0-100,
+  "summary": "2-sentence summary",
+  "recommendation": "clear action to take",
+  "warningMessage": "message to show before transacting or null",
+  "networkProvider": "Safaricom/Airtel/Telkom/unknown"
+}`,
+    'You are a Kenyan phone number fraud risk analyser. Return only JSON.');
+
+    const r = result.riskLevel;
+    const cls = r === 'LOW' ? 'safe' : (r === 'MEDIUM' ? 'warning' : 'danger');
+    const color = r === 'LOW' ? 'var(--green)' : r === 'MEDIUM' ? 'var(--amber)' : 'var(--red)';
+    const icon = r === 'LOW' ? '✅' : r === 'MEDIUM' ? '⚠️' : '🚨';
+
+    resultEl.innerHTML = `
+      <div class="result-card ${cls}">
+        <div class="result-header">
+          <span style="font-size:28px">${icon}</span>
+          <div>
+            <div class="result-title">${num} — <span style="color:${color}">${r} RISK</span></div>
+            <div style="font-size:13px;color:var(--text2)">${result.networkProvider}</div>
+          </div>
+        </div>
+        <div class="phone-result">
+          <div class="phone-stat">
+            <div class="phone-stat-val" style="color:${color}">${result.riskScore}</div>
+            <div class="phone-stat-lbl">Risk Score /100</div>
+          </div>
+          <div class="phone-stat">
+            <div class="phone-stat-val" style="color:var(--red)">${communityReports.length}</div>
+            <div class="phone-stat-lbl">Community Reports</div>
+          </div>
+        </div>
+        <div class="result-body" style="margin-top:14px">${result.summary}</div>
+        ${result.warningMessage ? `
+          <div style="margin-top:14px;background:rgba(255,61,90,0.08);border:1px solid rgba(255,61,90,0.3);border-radius:10px;padding:14px">
+            <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px">⛔ Transaction Warning</div>
+            <div style="font-size:13px;color:var(--text2)">${result.warningMessage}</div>
+          </div>` : ''}
+        <div style="margin-top:14px;background:var(--bg3);border-radius:10px;padding:14px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px">💡 Recommendation</div>
+          <div style="font-size:13px;color:var(--text2)">${result.recommendation}</div>
+        </div>
+        ${communityReports.length > 0 ? `
+          <div style="margin-top:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">📋 Community Reports (${communityReports.length})</div>
+            ${communityReports.slice(0,3).map(rep=>`
+              <div style="background:var(--bg3);border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px">
+                <span class="tag" style="color:var(--red);border-color:rgba(255,61,90,0.3)">${rep.type}</span>
+                <div style="color:var(--text2);margin-top:6px">${rep.description?.slice(0,100)}...</div>
+              </div>`).join('')}
+          </div>` : ''}
+        <div style="margin-top:14px">
+          <button class="btn-scan" style="font-size:13px;padding:10px 20px" onclick="document.getElementById('repNumber').value='${num}';switchTab('report');document.getElementById('app').scrollIntoView()">🚨 Report This Number</button>
+        </div>
+      </div>`;
+  } catch(e) {
+    resultEl.innerHTML = `<div class="result-card danger"><div class="result-body">Error: ${e.message}</div></div>`;
+  }
+  setLoading('numBtn', false);
+}
+
+// ══════════════════════════════════════════════════
+//  REPORT SUBMIT
+// ══════════════════════════════════════════════════
+function toggleTag(btn, tag) {
+  btn.classList.toggle('selected');
+  if (selectedTags.includes(tag)) selectedTags = selectedTags.filter(t=>t!==tag);
+  else selectedTags.push(tag);
+}
+
+async function submitReport() {
+  const number = document.getElementById('repNumber').value.trim();
+  const type   = document.getElementById('repType').value;
+  const desc   = document.getElementById('repDesc').value.trim();
+  const amount = document.getElementById('repAmount').value;
+  if (!number || !type || !desc) { showToast('Please fill required fields', 'err'); return; }
+
+  const report = {
+    id: Date.now(),
+    number, type, description: desc,
+    amount: amount ? parseInt(amount) : 0,
+    tags: [...selectedTags],
+    date: new Date().toLocaleDateString('en-KE'),
+    timestamp: Date.now()
+  };
+  allReports.unshift(report);
+  localStorage.setItem(REPORTS_KEY, JSON.stringify(allReports));
+
+  document.getElementById('reportResult').innerHTML = `
+    <div class="result-card safe" style="margin-top:16px">
+      <div class="result-header">
+        <span style="font-size:28px">✅</span>
+        <div>
+          <div class="result-title">Report Submitted Successfully</div>
+          <div style="font-size:13px;color:var(--text2)">Thank you for protecting Kenya!</div>
+        </div>
+      </div>
+      <div class="result-body">Your report on <strong style="color:var(--red)">${number}</strong> has been recorded. This helps warn other Kenyans before they transact with this number.</div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-scan" style="font-size:13px;padding:10px 20px" onclick="switchTab('history')">📋 View All Reports</button>
+        <button class="btn-outline" style="font-size:13px" onclick="document.getElementById('repNumber').value='';document.getElementById('repType').value='';document.getElementById('repDesc').value='';document.getElementById('reportResult').innerHTML=''">Report Another</button>
+      </div>
+    </div>`;
+
+  showToast('Report submitted! Thank you 🛡️', 'ok');
+}
+
+// ══════════════════════════════════════════════════
+//  REPORTS FEED
+// ══════════════════════════════════════════════════
+const SEED_REPORTS = [
+  { id:1, number:'+254 712 XXX 001', type:'M-Pesa Fraud', description:'Received fake M-Pesa reversal request. Claimed to have sent money by mistake.', amount:5000, date:'28/3/26', timestamp: Date.now()-86400000 },
+  { id:2, number:'+254 722 XXX 042', type:'Investment Scam', description:'Promised 300% returns in 7 days on WhatsApp group. Disappears after collecting.', amount:20000, date:'27/3/26', timestamp: Date.now()-172800000 },
+  { id:3, number:'+254 701 XXX 118', type:'Fake Loans', description:'Sent fake KCB loan approval. Asked for processing fee of KES 2,000.', amount:2000, date:'26/3/26', timestamp: Date.now()-259200000 },
+  { id:4, number:'+254 733 XXX 205', type:'Impersonation', description:'Claimed to be Safaricom customer care. Asked for OTP and M-Pesa PIN.', amount:0, date:'25/3/26', timestamp: Date.now()-345600000 },
+  { id:5, number:'+254 710 XXX 399', type:'Job Scam', description:'Fake data entry job. Collected registration fee of KES 1,500. No job provided.', amount:1500, date:'24/3/26', timestamp: Date.now()-432000000 },
+];
+
+function getReports() {
+  const stored = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+  return [...stored, ...SEED_REPORTS].sort((a,b) => b.timestamp - a.timestamp);
+}
+
+function loadReports() {
+  allReports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+  renderReports(getReports());
+}
+
+function filterReports() {
+  const q = document.getElementById('searchReports')?.value.toLowerCase() || '';
+  const all = getReports();
+  renderReports(q ? all.filter(r => r.number.toLowerCase().includes(q) || r.type.toLowerCase().includes(q)) : all);
+}
+
+const TYPE_ICONS = {
+  'M-Pesa Fraud':'💚','Investment Scam':'📈','Fake Loans':'🏦',
+  'Impersonation':'🎭','Job Scam':'💼','Romance Scam':'💔',
+  'Lottery Scam':'🎰','Phishing':'🎣','Other':'⚠️'
+};
+
+function renderReports(reports) {
+  const feed = document.getElementById('reportsFeed');
+  if (!feed) return;
+  if (!reports.length) { feed.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)">No reports yet. Be the first to report a scammer!</div>'; return; }
+  feed.innerHTML = reports.map(r => `
+    <div class="report-item">
+      <div class="report-icon ri-fraud">${TYPE_ICONS[r.type] || '⚠️'}</div>
+      <div class="report-meta">
+        <div class="report-number">${r.number}</div>
+        <div class="report-type">${r.type} · ${r.date}</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:6px">${r.description?.slice(0,120)}${r.description?.length > 120 ? '...' : ''}</div>
+        ${r.amount > 0 ? `<div style="font-size:12px;color:var(--red);margin-top:4px;font-family:var(--font-mono)">💸 KES ${r.amount.toLocaleString()} lost</div>` : ''}
+      </div>
+      <div>
+        <button class="btn-outline" style="font-size:12px;padding:6px 12px;white-space:nowrap" onclick="document.getElementById('checkNumber').value='${r.number}';switchTab('number');document.getElementById('app').scrollIntoView()">Check →</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+//  EDUCATION
+// ══════════════════════════════════════════════════
+const EDU_TOPICS = [
+  { icon:'💚', title:'M-Pesa Reversal Scam', desc:'How scammers use fake reversal requests to steal your money.' },
+  { icon:'🎭', title:'Impersonation Fraud', desc:'Fake Safaricom, bank, and police calls targeting Kenyans.' },
+  { icon:'📈', title:'Investment & Ponzi Scams', desc:'Spot fake investment opportunities promising huge returns.' },
+  { icon:'💔', title:'Romance Scams', desc:'Online romance fraud targeting lonely or vulnerable people.' },
+  { icon:'💼', title:'Job & Work-From-Home Scams', desc:'Fake jobs asking for registration or training fees.' },
+  { icon:'🏦', title:'Fake Loan Apps', desc:'Dangerous apps that steal data and use illegal collection tactics.' },
+  { icon:'🎰', title:'Lottery & Prize Scams', desc:"You didn't win anything — here's how the scam works." },
+  { icon:'🔐', title:'PIN & OTP Protection', desc:'Why you should NEVER share your M-Pesa PIN or OTP with anyone.' },
+];
+
+async function askEducation() {
+  const q = document.getElementById('eduSearch').value.trim();
+  if (!q) { showToast('Ask a question first', 'err'); return; }
+  setLoading('eduBtn', true);
+  const resultEl = document.getElementById('eduAiResult');
+  try {
+    const answer = await callAI(`Answer this fraud education question for a Kenyan audience: "${q}"
+    
+    Be practical, use Kenyan context (M-Pesa, Safaricom, local scam types). Keep it under 300 words. Use bullet points where helpful.`,
+    'You are a friendly fraud prevention educator in Kenya. Give clear, practical advice.');
+    resultEl.innerHTML = `
+      <div class="edu-content" style="display:block">
+        <h3>🤖 AI Guardian Says:</h3>
+        <div style="font-size:15px;color:var(--text2);line-height:1.8;white-space:pre-wrap">${answer}</div>
+      </div>`;
+  } catch(e) {
+    resultEl.innerHTML = `<div style="color:var(--red);font-size:14px">Error: ${e.message}</div>`;
+  }
+  setLoading('eduBtn', false);
+}
+
+function renderEduCards() {
+  const grid = document.getElementById('eduGrid');
+  const landingGrid = document.getElementById('landingEduGrid');
+  const html = EDU_TOPICS.map((t,i) => `
+    <div class="edu-card" onclick="showEduTopic(${i})">
+      <div class="edu-card-icon">${t.icon}</div>
+      <div class="edu-card-title">${t.title}</div>
+      <div class="edu-card-desc">${t.desc}</div>
+    </div>`).join('');
+  if (grid) grid.innerHTML = html;
+  if (landingGrid) landingGrid.innerHTML = html;
+}
+
+async function showEduTopic(idx) {
+  const topic = EDU_TOPICS[idx];
+  const contentEl = document.getElementById('eduContent');
+  if (!contentEl) return;
+  contentEl.style.display = 'block';
+  contentEl.innerHTML = `<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div class="loading-dots"><span></span><span></span><span></span></div><span style="color:var(--text2)">Loading guide...</span></div>`;
+  contentEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  try {
+    const content = await callAI(`Write a comprehensive fraud education guide on "${topic.title}" for Kenyans.
+    
+    Include:
+    1. How this scam works (Kenyan context)
+    2. Real examples / red flags to watch for
+    3. Step-by-step what to do if targeted
+    4. How to report it
+    
+    Be practical and use local context. Format with clear sections.`,
+    'You are a fraud prevention expert writing educational content for Kenyans. Be clear and practical.');
+    contentEl.innerHTML = `
+      <h3>${topic.icon} ${topic.title}</h3>
+      <div style="font-size:14px;color:var(--text2);line-height:1.8;white-space:pre-wrap">${content}</div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-scan" style="font-size:13px;padding:10px 20px" onclick="switchTab('quiz');scrollTo('app')">🧠 Test Your Knowledge</button>
+        <button class="btn-outline" style="font-size:13px" onclick="document.getElementById('eduContent').style.display='none'">✕ Close</button>
+      </div>`;
+  } catch(e) {
+    contentEl.innerHTML = `<div style="color:var(--red)">Error loading guide: ${e.message}</div>`;
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════════
+const QUIZ_BANK = [
+  { q:"You receive an M-Pesa message saying 'I sent you KES 5,000 by mistake, please reverse.' What do you do?", options:["Reverse immediately to be kind","Call Safaricom first to verify","Ignore completely — it's always a scam","Send back half and keep half"], correct:1, explain:"Always call Safaricom (100) to verify any reversal claim. Scammers use social pressure to rush you. Real reversals are handled by Safaricom directly, not by calling you." },
+  { q:"A 'Safaricom agent' calls asking for your M-Pesa PIN to process a reward. What should you do?", options:["Give the PIN quickly before the offer expires","Ask them to call back later","Hang up immediately — Safaricom NEVER asks for your PIN","Ask for their employee ID first"], correct:2, explain:"Safaricom (and any legitimate company) will NEVER ask for your PIN or OTP over the phone. Hang up and block the number immediately." },
+  { q:"You see a WhatsApp group promising '300% returns in 7 days.' This is most likely:", options:["A legitimate investment opportunity","A government savings scheme","A Ponzi/pyramid scheme","A bank promotion"], correct:2, explain:"No legitimate investment offers 300% returns in 7 days. This is a classic Ponzi scheme designed to take your money and disappear." },
+  { q:"A message says 'Your Safaricom line will be disconnected in 2 hours unless you click this link.' The link looks slightly different from safaricom.co.ke. You should:", options:["Click quickly before you're disconnected","Call 100 to verify before doing anything","Share with friends to warn them","Click but don't enter any details"], correct:1, explain:"This is phishing. Always verify by calling the official number (100 for Safaricom). Never click links from unknown senders about urgent account issues." },
+  { q:"Someone online you've never met sends you money and asks you to forward it to another number. This is likely:", options:["A generous person","A money mule scam","A legitimate business request","A test of your honesty"], correct:1, explain:"This is a money mule scam. You could be used to launder stolen money and face criminal charges. Never forward money received from strangers." },
+  { q:"You apply for a job online. Before starting, they ask for a KES 2,000 'registration fee.' This is:", options:["Normal — all jobs have fees","A red flag — legitimate employers don't charge you","Optional — you can negotiate","Only suspicious if it's over KES 5,000"], correct:1, explain:"Legitimate employers never charge job seekers. Any upfront fee for a job is almost always a scam. Report it immediately." },
+  { q:"An M-Pesa message shows you received KES 50,000 but the sender asks you to send goods worth KES 30,000 before the money 'clears.' What do you do?", options:["Send the goods — you already got paid","Check your actual M-Pesa balance first","Ask for more money to be safe","Trust the confirmation message"], correct:1, explain:"Always check your actual M-Pesa balance before doing anything. Scammers send fake confirmation screenshots or use unconfirmed transactions to trick sellers." },
+  { q:"The safest way to verify if a phone number has been reported for fraud is:", options:["Ask friends and family","Check AI Finance Guard or call DCI","Trust your gut feeling","Google the number"], correct:1, explain:"Use dedicated fraud databases like AI Finance Guard, or call DCI Kenya. These have crowd-sourced reports from real victims across Kenya." },
+];
+
+let currentQ = null;
+let answered = false;
+let totalAsked = 0, totalCorrect = 0;
+
+function startQuiz() {
+  quizQuestions = [...QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 5);
+  quizIdx = 0; quizCorrect = 0; totalAsked = 0; totalCorrect = 0;
+  document.getElementById('quizScore').textContent = 'Score: 0/0';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (quizIdx >= quizQuestions.length) { showQuizResult(); return; }
+  currentQ = quizQuestions[quizIdx];
+  answered = false;
+  document.getElementById('quizNextBtn').style.display = 'none';
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-card">
+      <div style="font-size:12px;color:var(--text2);margin-bottom:12px;font-family:var(--font-mono)">Question ${quizIdx+1} of ${quizQuestions.length}</div>
+      <div class="quiz-q">${currentQ.q}</div>
+      <div class="quiz-options">
+        ${currentQ.options.map((opt,i) => `
+          <button class="quiz-opt" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+      </div>
+      <div id="quizFeedback"></div>
+    </div>`;
+}
+
+function answerQuiz(idx) {
+  if (answered) return;
+  answered = true;
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((opt, i) => {
+    opt.disabled = true;
+    if (i === currentQ.correct) opt.classList.add('correct');
+    else if (i === idx && idx !== currentQ.correct) opt.classList.add('wrong');
+  });
+  const isCorrect = idx === currentQ.correct;
+  if (isCorrect) quizCorrect++;
+  totalAsked++;
+  document.getElementById('quizScore').textContent = `Score: ${quizCorrect}/${totalAsked}`;
+  document.getElementById('quizFeedback').innerHTML = `
+    <div class="quiz-feedback" style="background:${isCorrect?'rgba(0,200,120,0.08)':'rgba(255,61,90,0.08)'};border:1px solid ${isCorrect?'rgba(0,200,120,0.3)':'rgba(255,61,90,0.3)'}">
+      <strong style="color:${isCorrect?'var(--green)':'var(--red)'}">${isCorrect?'✅ Correct!':'❌ Wrong!'}</strong><br>
+      <span style="font-size:13px;color:var(--text2)">${currentQ.explain}</span>
+    </div>`;
+  quizIdx++;
+  document.getElementById('quizNextBtn').style.display = 'flex';
+  if (quizIdx >= quizQuestions.length) document.getElementById('quizNextBtn').textContent = '🏆 See Results';
+}
+
+function nextQuestion() { renderQuestion(); }
+
+function showQuizResult() {
+  const pct = Math.round((quizCorrect / quizQuestions.length) * 100);
+  const grade = pct >= 80 ? { msg:'Excellent! You are well-protected.', color:'var(--green)', icon:'🏆' }
+    : pct >= 60 ? { msg:'Good, but review the topics you missed.', color:'var(--amber)', icon:'👍' }
+    : { msg:'You need more practice. Read our guides!', color:'var(--red)', icon:'📚' };
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-card" style="text-align:center">
+      <div style="font-size:48px;margin-bottom:8px">${grade.icon}</div>
+      <div style="font-family:var(--font-head);font-size:48px;font-weight:800;color:${grade.color}">${pct}%</div>
+      <div style="font-family:var(--font-head);font-size:20px;font-weight:700;margin-bottom:8px">${quizCorrect}/${quizQuestions.length} Correct</div>
+      <div style="font-size:15px;color:var(--text2);margin-bottom:24px">${grade.msg}</div>
+      <button class="btn-scan" onclick="startQuiz()" style="margin:0 auto">🔄 Try Again</button>
+    </div>`;
+  document.getElementById('quizNextBtn').style.display = 'none';
+}
+
+// ══════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════
+renderEduCards();
+loadReports();
+startQuiz();
+</script>
+</body>
+</html>
